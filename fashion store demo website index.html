@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THREAD & CO. — Contemporary Clothing, Made Local</title>
+<meta name="description" content="THREAD & CO. — a local fashion house crafting oversized tees, premium shirts, denim and more. Demo website.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#141310;
+    --paper:#FAF8F4;
+    --paper-dim:#F1EEE6;
+    --camel:#A9835B;
+    --camel-deep:#8A6A46;
+    --line: rgba(20,19,16,0.12);
+    --line-soft: rgba(20,19,16,0.07);
+    --max: 1240px;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:500;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+  ul{ list-style:none; }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--camel-deep);
+    outline-offset:3px;
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    background:rgba(250,248,244,0.88);
+    backdrop-filter:blur(10px) saturate(1.1);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s var(--ease), background .4s var(--ease);
+  }
+  header.scrolled{
+    border-bottom-color:var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 40px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.35rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+    white-space:nowrap;
+  }
+  .logo span{ color:var(--camel-deep); }
+
+  .nav-links{
+    display:flex;
+    gap:44px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size:0.95rem;
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--ink);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-cta{
+    border:1px solid var(--ink);
+    padding:10px 22px;
+    font-size:0.88rem;
+    border-radius:2px;
+    transition:background .3s var(--ease), color .3s var(--ease);
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    width:26px;
+    z-index:1001;
+  }
+  .hamburger span{
+    display:block;
+    height:1.5px;
+    width:100%;
+    background:var(--ink);
+    transition:transform .3s var(--ease), opacity .3s var(--ease);
+  }
+  .hamburger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity:0; }
+  .hamburger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:var(--paper);
+    z-index:999;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    padding:0 40px;
+    gap:28px;
+    transform:translateY(-100%);
+    transition:transform .45s var(--ease);
+  }
+  .mobile-menu.open{ transform:translateY(0); display:flex; }
+  .mobile-menu a{
+    font-family:'Fraunces', serif;
+    font-size:2.1rem;
+    font-weight:400;
+  }
+  .mobile-menu .nav-cta{ margin-top:10px; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    padding:150px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:20px;
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 40px;
+  }
+  .hero-text{ padding-bottom:80px; }
+  .hero-eyebrow{
+    font-size:0.85rem;
+    color:var(--camel-deep);
+    margin-bottom:22px;
+    display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 4.3rem);
+    max-width:9.5em;
+  }
+  .hero p{
+    max-width:34ch;
+    margin-top:26px;
+    font-size:1.05rem;
+    color:rgba(20,19,16,0.72);
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    padding:16px 34px;
+    font-size:0.95rem;
+    border-radius:2px;
+    transition:transform .35s var(--ease), background .35s var(--ease);
+    display:inline-block;
+  }
+  .btn-primary:hover{ background:var(--camel-deep); transform:translateY(-2px); }
+
+  .btn-ghost{
+    padding:16px 8px;
+    font-size:0.95rem;
+    border-bottom:1px solid var(--ink);
+    transition:opacity .3s;
+  }
+  .btn-ghost:hover{ opacity:0.6; }
+
+  .hero-image{
+    position:relative;
+    height:640px;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .hero-image img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transform:scale(1.04);
+    transition:transform 1.2s var(--ease);
+  }
+  .hero-image:hover img{ transform:scale(1); }
+
+  .hero-badge{
+    position:absolute;
+    bottom:28px; left:28px;
+    background:rgba(250,248,244,0.92);
+    backdrop-filter:blur(6px);
+    padding:16px 22px;
+    max-width:230px;
+    border-radius:2px;
+  }
+  .hero-badge .num{
+    font-family:'Fraunces', serif;
+    font-size:1.6rem;
+    color:var(--camel-deep);
+  }
+  .hero-badge .lbl{
+    font-size:0.8rem;
+    color:rgba(20,19,16,0.65);
+    margin-top:2px;
+  }
+
+  .hero-load{
+    opacity:0;
+    transform:translateY(22px);
+    animation:heroReveal .9s var(--ease) forwards;
+  }
+  .hero-load.d1{ animation-delay:.05s; }
+  .hero-load.d2{ animation-delay:.18s; }
+  .hero-load.d3{ animation-delay:.3s; }
+  @keyframes heroReveal{ to{ opacity:1; transform:translateY(0); } }
+
+  /* ============ SECTION SHARED ============ */
+  section{ padding:120px 0; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    margin-bottom:64px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 3.4vw, 2.8rem);
+    max-width:12ch;
+  }
+  .section-head p{
+    max-width:34ch;
+    color:rgba(20,19,16,0.65);
+    font-size:0.98rem;
+    padding-bottom:4px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ============ COLLECTION ============ */
+  .collection{ background:var(--paper); }
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .product-card{
+    background:var(--paper);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .product-card:nth-child(3n+1) .product-media{ aspect-ratio:4/5; }
+  .product-card:nth-child(3n+2) .product-media{ aspect-ratio:3/4; }
+  .product-card:nth-child(3n) .product-media{ aspect-ratio:4/5; }
+
+  .product-media{
+    position:relative;
+    overflow:hidden;
+    background:#e9e5dc;
+  }
+  .product-media img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .7s var(--ease), filter .7s var(--ease);
+  }
+  .product-card:hover .product-media img{
+    transform:scale(1.06);
+  }
+  .product-tag{
+    position:absolute;
+    top:16px; left:16px;
+    background:var(--paper);
+    font-size:0.72rem;
+    padding:5px 11px;
+    border-radius:2px;
+    letter-spacing:0.02em;
+  }
+  .product-info{
+    padding:22px 24px 26px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+  }
+  .product-info h3{
+    font-size:1.15rem;
+    font-weight:500;
+  }
+  .product-info .sub{
+    font-size:0.85rem;
+    color:rgba(20,19,16,0.55);
+    margin-top:4px;
+  }
+  .product-price{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    color:var(--camel-deep);
+    white-space:nowrap;
+  }
+
+  /* ============ ABOUT ============ */
+  .about{ background:var(--paper-dim); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:80px;
+    align-items:center;
+  }
+  .about-image{
+    position:relative;
+    height:520px;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .about-image img{ width:100%; height:100%; object-fit:cover; }
+  .about-copy .hero-eyebrow{ margin-bottom:20px; }
+  .about-copy h2{
+    font-size:clamp(1.9rem, 3vw, 2.5rem);
+    max-width:14ch;
+    margin-bottom:26px;
+  }
+  .about-copy p{
+    color:rgba(20,19,16,0.72);
+    max-width:52ch;
+    margin-bottom:18px;
+    font-size:1rem;
+  }
+  .about-copy p:last-of-type{ margin-bottom:0; }
+  .about-sign{
+    margin-top:34px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.2rem;
+    color:var(--camel-deep);
+  }
+  .about-sign span{
+    display:block;
+    font-family:'Inter', sans-serif;
+    font-style:normal;
+    font-size:0.82rem;
+    color:rgba(20,19,16,0.55);
+    margin-top:4px;
+  }
+
+  /* ============ WHY CHOOSE US ============ */
+  .why{ background:var(--paper); }
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .why-item{
+    padding:44px 32px 44px 0;
+    border-right:1px solid var(--line);
+    padding-left:0;
+  }
+  .why-item:first-child{ padding-left:0; }
+  .why-item:last-child{ border-right:none; }
+  .why-num{
+    font-family:'Fraunces', serif;
+    font-size:0.95rem;
+    color:var(--camel-deep);
+    display:block;
+    margin-bottom:22px;
+  }
+  .why-item h3{
+    font-size:1.2rem;
+    margin-bottom:12px;
+  }
+  .why-item p{
+    font-size:0.92rem;
+    color:rgba(20,19,16,0.62);
+    max-width:26ch;
+  }
+
+  /* ============ GALLERY ============ */
+  .gallery{ background:var(--paper-dim); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-auto-rows:140px;
+    gap:10px;
+  }
+  .gallery-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:2px;
+  }
+  .gallery-item img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .6s var(--ease);
+  }
+  .gallery-item:hover img{ transform:scale(1.08); }
+  .gallery-item::after{
+    content:attr(data-handle);
+    position:absolute;
+    inset:auto 0 0 0;
+    padding:14px 16px;
+    font-size:0.78rem;
+    color:#fff;
+    background:linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+    opacity:0;
+    transition:opacity .35s var(--ease);
+  }
+  .gallery-item:hover::after{ opacity:1; }
+  .gallery-item.g1{ grid-column:span 2; grid-row:span 2; }
+  .gallery-item.g2{ grid-column:span 2; grid-row:span 1; }
+  .gallery-item.g3{ grid-column:span 2; grid-row:span 1; }
+  .gallery-item.g4{ grid-column:span 2; grid-row:span 1; }
+  .gallery-item.g5{ grid-column:span 2; grid-row:span 2; }
+  .gallery-item.g6{ grid-column:span 2; grid-row:span 1; }
+  .gallery-item.g7{ grid-column:span 2; grid-row:span 1; }
+
+  .gallery-cta{
+    text-align:center;
+    margin-top:48px;
+  }
+
+  /* ============ CONTACT ============ */
+  .contact{ background:var(--ink); color:var(--paper); }
+  .contact .hero-eyebrow{ color:var(--camel); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+  }
+  .contact h2{
+    font-size:clamp(2rem, 3.4vw, 2.8rem);
+    max-width:11ch;
+    margin-bottom:20px;
+  }
+  .contact > .wrap > p, .contact-copy p{
+    color:rgba(250,248,244,0.65);
+    max-width:40ch;
+    margin-bottom:40px;
+  }
+  .contact-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+    border-top:1px solid rgba(250,248,244,0.14);
+    font-size:0.98rem;
+  }
+  .contact-row:last-child{ border-bottom:1px solid rgba(250,248,244,0.14); }
+  .contact-row .lbl{
+    color:rgba(250,248,244,0.5);
+    font-size:0.85rem;
+  }
+  .contact-row a:hover{ color:var(--camel); }
+
+  .wa-btn{
+    margin-top:36px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#25D366;
+    color:#0c1c12;
+    padding:15px 28px;
+    border-radius:2px;
+    font-size:0.95rem;
+    font-weight:500;
+    transition:transform .3s var(--ease), filter .3s var(--ease);
+  }
+  .wa-btn:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+
+  .contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .contact-form input,
+  .contact-form textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(250,248,244,0.25);
+    padding:14px 2px;
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-size:0.98rem;
+    transition:border-color .3s;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder{ color:rgba(250,248,244,0.4); }
+  .contact-form input:focus,
+  .contact-form textarea:focus{ border-color:var(--camel); outline:none; }
+  .contact-form textarea{ resize:vertical; min-height:100px; }
+  .contact-form button{
+    margin-top:10px;
+    background:var(--paper);
+    color:var(--ink);
+    padding:15px 28px;
+    border-radius:2px;
+    font-size:0.95rem;
+    align-self:flex-start;
+    transition:background .3s var(--ease), transform .3s var(--ease);
+  }
+  .contact-form button:hover{ background:var(--camel); transform:translateY(-2px); }
+  .form-note{
+    font-size:0.78rem;
+    color:rgba(250,248,244,0.4);
+    margin-top:4px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    border-top:1px solid rgba(250,248,244,0.14);
+    padding:70px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 0.8fr 0.8fr 1fr;
+    gap:40px;
+    padding-bottom:50px;
+  }
+  .footer-brand .logo{ color:var(--paper); margin-bottom:16px; display:block; }
+  .footer-brand p{
+    color:rgba(250,248,244,0.55);
+    font-size:0.9rem;
+    max-width:34ch;
+  }
+  .footer-col h4{
+    font-family:'Inter', sans-serif;
+    font-size:0.85rem;
+    font-weight:500;
+    color:rgba(250,248,244,0.9);
+    margin-bottom:18px;
+  }
+  .footer-col ul{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .footer-col a{
+    font-size:0.9rem;
+    color:rgba(250,248,244,0.55);
+    transition:color .3s;
+  }
+  .footer-col a:hover{ color:var(--camel); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:26px;
+    border-top:1px solid rgba(250,248,244,0.12);
+    font-size:0.82rem;
+    color:rgba(250,248,244,0.45);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px){
+    .wrap, .nav{ padding-left:24px; padding-right:24px; }
+    .hero-grid{ grid-template-columns:1fr; padding:0 24px; }
+    .hero-text{ padding-bottom:40px; order:1; }
+    .hero-image{ order:0; height:420px; }
+    .hero{ padding-top:120px; }
+    .about-grid{ grid-template-columns:1fr; gap:44px; }
+    .about-image{ height:380px; }
+    .why-grid{ grid-template-columns:1fr 1fr; }
+    .why-item{ border-right:1px solid var(--line); padding:32px 24px; }
+    .why-item:nth-child(2n){ border-right:none; }
+    .contact-grid{ grid-template-columns:1fr; gap:56px; }
+    .footer-grid{ grid-template-columns:1fr 1fr; gap:36px; }
+    .product-grid{ grid-template-columns:repeat(2, 1fr); }
+    .gallery-grid{ grid-template-columns:repeat(4, 1fr); grid-auto-rows:110px; }
+    .gallery-item.g1, .gallery-item.g5{ grid-column:span 2; grid-row:span 2; }
+  }
+
+  @media (max-width: 720px){
+    .nav-links, .nav-cta{ display:none; }
+    .hamburger{ display:flex; }
+    section{ padding:80px 0; }
+    .section-head{ flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:44px; }
+    .product-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .why-item{ border-right:none !important; border-bottom:1px solid var(--line); }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .footer-brand{ grid-column:span 2; }
+    .gallery-grid{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:150px; }
+    .gallery-item.g1, .gallery-item.g5{ grid-column:span 2; grid-row:span 1; }
+    .hero-badge{ display:none; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <nav class="nav">
+    <a href="#home" class="logo">THREAD <span>&</span> CO.</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#shop" class="nav-cta">Explore Collection</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#shop" class="nav-cta">Explore Collection</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="hero-eyebrow hero-load d1">Local fashion house — since 2019</span>
+      <h1 class="hero-load d1">Style That Speaks For You</h1>
+      <p class="hero-load d2">Thoughtfully made everyday wear — oversized tees, tailored shirts and denim — designed in-studio and finished with a quiet kind of confidence.</p>
+      <div class="hero-actions hero-load d3">
+        <a href="#shop" class="btn-primary">Explore Collection</a>
+        <a href="#about" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-image hero-load d2">
+      <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&w=1000&q=80" alt="Model wearing a Thread & Co. outfit">
+      <div class="hero-badge">
+        <div class="num">6+</div>
+        <div class="lbl">Years dressing our neighborhood, one drop at a time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED COLLECTION ============ -->
+<section class="collection" id="shop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Featured Collection</h2>
+      <p>Six staples built for daily rotation — cut generously, sewn properly, priced fairly.</p>
+    </div>
+
+    <div class="product-grid reveal">
+      <div class="product-card">
+        <div class="product-media">
+          <span class="product-tag">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Oversized T-Shirt">
+        </div>
+        <div class="product-info">
+          <div>
+            <h3>Oversized T-Shirts</h3>
+            <div class="sub">Heavyweight cotton, boxy fit</div>
+          </div>
+          <div class="product-price">₹899</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-media">
+          <span class="product-tag">New</span>
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Premium Shirt">
+        </div>
+        <div class="product-info">
+          <div>
+            <h3>Premium Shirts</h3>
+            <div class="sub">Tailored, breathable weave</div>
+          </div>
+          <div class="product-price">₹1,499</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-media">
+          <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80" alt="Casual Trousers">
+        </div>
+        <div class="product-info">
+          <div>
+            <h3>Casual Trousers</h3>
+            <div class="sub">Relaxed taper, all-day comfort</div>
+          </div>
+          <div class="product-price">₹1,299</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-media">
+          <span class="product-tag">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Denim Collection">
+        </div>
+        <div class="product-info">
+          <div>
+            <h3>Denim Collection</h3>
+            <div class="sub">Rigid & washed, straight cut</div>
+          </div>
+          <div class="product-price">₹1,999</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-media">
+          <img src="https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80" alt="Hoodie">
+        </div>
+        <div class="product-info">
+          <div>
+            <h3>Hoodies</h3>
+            <div class="sub">Brushed fleece, dropped shoulder</div>
+          </div>
+          <div class="product-price">₹1,799</div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-media">
+          <span class="product-tag">New</span>
+          <img src="https://images.unsplash.com/photo-1611923134239-b9be5816e23c?auto=format&fit=crop&w=800&q=80" alt="Accessories">
+        </div>
+        <div class="product-info">
+          <div>
+            <h3>Accessories</h3>
+            <div class="sub">Caps, belts, crossbody bags</div>
+          </div>
+          <div class="product-price">₹599</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80" alt="Inside the Thread & Co. studio">
+      </div>
+      <div class="about-copy reveal">
+        <span class="hero-eyebrow">Our Story</span>
+        <h2>Started on one sewing table, grown by our neighbors</h2>
+        <p>THREAD & CO. began in a small back-room workshop with two tailors, one fabric supplier, and a stubborn belief that good clothing shouldn't be complicated — just well-made, well-priced, and easy to wear.</p>
+        <p>Every piece is still designed and finished locally, in small batches, so we can keep an eye on fit and fabric before it ever reaches a rack. No mass production, no shortcuts — just clothes we'd actually wear ourselves.</p>
+        <div class="about-sign">
+          Aarav Mehta
+          <span>Founder & Head Designer, THREAD & CO.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Why Shop With Us</h2>
+      <p>The reasons our regulars keep coming back for their next drop.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <span class="why-num">Fabric</span>
+        <h3>Premium Quality</h3>
+        <p>Sourced fabrics and reinforced stitching that hold up wash after wash.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-num">Design</span>
+        <h3>Trendy Styles</h3>
+        <p>New drops designed around what our city is actually wearing right now.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-num">Value</span>
+        <h3>Fair, Honest Pricing</h3>
+        <p>No inflated markups — quality staples priced for everyday wardrobes.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-num">Service</span>
+        <h3>Easy Shopping</h3>
+        <p>In-store styling help, quick exchanges, and a team that actually listens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTAGRAM-STYLE GALLERY ============ -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>From Our Instagram</h2>
+      <p>Styled by our team and our customers — tag us to be featured.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item g1" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=700&q=80" alt="Street style look"></div>
+      <div class="gallery-item g2" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=500&q=80" alt="Casual outfit"></div>
+      <div class="gallery-item g3" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=500&q=80" alt="Studio shoot"></div>
+      <div class="gallery-item g4" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=500&q=80" alt="Denim detail"></div>
+      <div class="gallery-item g5" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="Accessories flat lay"></div>
+      <div class="gallery-item g6" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=500&q=80" alt="Hoodie styled look"></div>
+      <div class="gallery-item g7" data-handle="@threadandco"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=500&q=80" alt="Fashion portrait"></div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="https://instagram.com/threadandco" target="_blank" rel="noopener" class="btn-ghost">Follow @threadandco</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-copy reveal">
+        <span class="hero-eyebrow">Visit Or Reach Us</span>
+        <h2>Let's Talk Style</h2>
+        <p>Drop by the store, message us on WhatsApp, or send a note below — we usually reply within a few hours.</p>
+
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="lbl">Phone</span>
+            <a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a>
+          </div>
+          <div class="contact-row">
+            <span class="lbl">Instagram</span>
+            <a href="https://instagram.com/threadandco" target="_blank" rel="noopener">@threadandco</a>
+          </div>
+          <div class="contact-row">
+            <span class="lbl">Address</span>
+            <a href="#">MG Road, Your City, Gujarat, India</a>
+          </div>
+          <div class="contact-row">
+            <span class="lbl">Hours</span>
+            <span>Mon – Sun, 10:30 AM – 9:00 PM</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="wa-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.017 2C6.494 2 2.017 6.477 2.017 12c0 1.905.529 3.71 1.451 5.24L2 22l4.897-1.442A9.94 9.94 0 0 0 12.017 22C17.54 22 22.017 17.523 22.017 12S17.54 2 12.017 2zm0 18.09c-1.7 0-3.29-.46-4.66-1.26l-.334-.199-3.05.898.91-3.04-.217-.348A7.986 7.986 0 0 1 4.01 12c0-4.41 3.59-8 8.007-8 4.417 0 8.007 3.59 8.007 8s-3.59 8.09-8.007 8.09z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="return handleDemoSubmit(event)">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email address" required>
+        <input type="tel" placeholder="Phone number">
+        <textarea placeholder="Tell us what you're looking for..." required></textarea>
+        <button type="submit">Send Message</button>
+        <span class="form-note">Demo form — no messages are actually sent.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">THREAD & CO.</a>
+        <p>A local fashion house making everyday clothing that fits well, lasts long, and never feels like a costume.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">T-Shirts</a></li>
+          <li><a href="#shop">Shirts</a></li>
+          <li><a href="#shop">Denim</a></li>
+          <li><a href="#shop">Hoodies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
+          <li><a href="https://instagram.com/threadandco" target="_blank" rel="noopener">@threadandco</a></li>
+          <li><a href="#">Your City, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 THREAD & CO. All rights reserved.</span>
+      <span>Demo website — placeholder business details</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Demo contact form
+  function handleDemoSubmit(e){
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const original = btn.textContent;
+    btn.textContent = 'Message Sent ✓';
+    e.target.reset();
+    setTimeout(() => { btn.textContent = original; }, 2500);
+    return false;
+  }
+</script>
+
+</body>
+</html>
